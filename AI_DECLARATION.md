@@ -2,7 +2,7 @@
 
 **Assignment:** 1, Tic Tac Toe
 **Repository:** https://github.com/TzukAsaf/tictactoe-android
-**Authors:** TO COMPLETE: full names of both partners
+**Authors:** צוק אסף, רות בורשטיין
 
 ## Tool
 
