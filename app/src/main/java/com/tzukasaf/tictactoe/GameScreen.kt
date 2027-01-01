@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.rememberScrollState
@@ -28,6 +29,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.tzukasaf.tictactoe.ui.preview.ThemePreviews
 import com.tzukasaf.tictactoe.ui.theme.TicTacToeTheme
 import com.tzukasaf.tictactoe.ui.theme.spacing
@@ -64,7 +66,7 @@ fun GameContent(board: String, onCellClick: (Int) -> Unit, onPlayAgain: () -> Un
                     verticalArrangement = Arrangement.spacedBy(spacing.l),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    // The panel has a third of the height, full or not, so the board stays still when the button appears.
+                    // The panel always has a third of the height, so the board stays still when the button appears.
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { GamePanel(board, onPlayAgain) }
                     Board(board, onCellClick, Modifier.weight(2f, fill = false).aspectRatio(1f))
                 }
@@ -95,7 +97,7 @@ private fun GamePanel(board: String, onPlayAgain: () -> Unit, modifier: Modifier
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
         if (winner != null || draw) {
-            Button(onClick = onPlayAgain) {
+            Button(onClick = onPlayAgain, modifier = Modifier.heightIn(min = 56.dp)) {
                 Text(stringResource(R.string.play_again), style = MaterialTheme.typography.titleMedium)
             }
         }

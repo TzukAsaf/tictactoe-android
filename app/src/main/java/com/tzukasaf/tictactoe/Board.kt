@@ -1,5 +1,9 @@
 package com.tzukasaf.tictactoe
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -11,10 +15,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -51,6 +59,7 @@ fun Board(board: String, onCellClick: (Int) -> Unit, modifier: Modifier = Modifi
                             row = row + 1,
                             column = column + 1,
                             isWinning = winningLine != null && index in winningLine,
+                            isFaded = winningLine != null && index !in winningLine,
                             canPlay = winningLine == null && board[index] == ' ',
                             onClick = { onCellClick(index) },
                             modifier = Modifier.weight(1f),
@@ -62,13 +71,14 @@ fun Board(board: String, onCellClick: (Int) -> Unit, modifier: Modifier = Modifi
     }
 }
 
-/** One cell. A screen reader hears its place and what is in it; the cells of a winning line are filled. */
+/** One cell. A screen reader hears its place and what is in it; the cells of a winning line stand out. */
 @Composable
 private fun Cell(
     mark: Char,
     row: Int,
     column: Int,
     isWinning: Boolean,
+    isFaded: Boolean,
     canPlay: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -78,11 +88,15 @@ private fun Cell(
     } else {
         stringResource(R.string.cell_taken, row, column, mark.toString())
     }
-    val fill = when {
-        !isWinning -> Color.Transparent
-        mark == 'X' -> MaterialTheme.colorScheme.primaryContainer
-        else -> MaterialTheme.colorScheme.tertiaryContainer
-    }
+    // animate...AsState starts at its target, so only a change moves: nothing plays again after a rotation.
+    val drawn by animateFloatAsState(if (mark == ' ') 0f else 1f, tween(durationMillis = 250))
+    // After a win the three winning marks jump forward and the others step back.
+    val winScale by animateFloatAsState(if (isWinning) 1.15f else 1f, spring(Spring.DampingRatioMediumBouncy))
+    val winFill by animateFloatAsState(if (isWinning) 1f else 0f)
+    val visibility by animateFloatAsState(if (isFaded) 0.4f else 1f)
+    val colors = MaterialTheme.colorScheme
+    val container = if (mark == 'X') colors.primaryContainer else colors.tertiaryContainer
+    val fill = if (mark == ' ') Color.Transparent else container.copy(alpha = winFill)
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -93,23 +107,36 @@ private fun Cell(
             .semantics { contentDescription = description }
             .padding(MaterialTheme.spacing.l),
     ) {
-        if (mark != ' ') Mark(mark, Modifier.fillMaxSize())
+        if (mark != ' ') Mark(mark, drawn, Modifier.fillMaxSize().scale(winScale).alpha(visibility))
     }
 }
 
-/** An X or an O drawn with a thick round pen, as wide as a seventh of the space it gets. */
+/** An X or an O in thick round pen strokes. [progress] goes from 0, nothing yet, to 1, the whole mark. */
 @Composable
-private fun Mark(mark: Char, modifier: Modifier = Modifier) {
+private fun Mark(mark: Char, progress: Float, modifier: Modifier = Modifier) {
     val color = markColor(mark)
     Canvas(modifier) {
         val pen = size.minDimension / 7
         val start = pen / 2
-        val end = size.minDimension - pen / 2
+        val length = size.minDimension - pen
         if (mark == 'X') {
-            drawLine(color, Offset(start, start), Offset(end, end), pen, StrokeCap.Round)
-            drawLine(color, Offset(end, start), Offset(start, end), pen, StrokeCap.Round)
+            val first = length * (progress * 2).coerceAtMost(1f) // the first half of the time
+            val second = length * (progress * 2 - 1).coerceAtLeast(0f) // the second half
+            drawLine(color, Offset(start, start), Offset(start + first, start + first), pen, StrokeCap.Round)
+            if (second > 0f) {
+                val right = start + length
+                drawLine(color, Offset(right, start), Offset(right - second, start + second), pen, StrokeCap.Round)
+            }
         } else {
-            drawCircle(color, radius = (end - start) / 2, style = Stroke(pen))
+            drawArc(
+                color = color,
+                startAngle = -90f, // from the top
+                sweepAngle = 360f * progress,
+                useCenter = false,
+                topLeft = Offset(start, start),
+                size = Size(length, length),
+                style = Stroke(pen, cap = StrokeCap.Round),
+            )
         }
     }
 }

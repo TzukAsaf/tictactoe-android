@@ -38,6 +38,14 @@ A two-player Tic Tac Toe game on one phone. `SPEC.md` says what it does. Read it
 - Touch targets are at least 48 dp, and every cell has a description for screen readers.
 - Check every change in light, dark, Hebrew, 200% font, 320 dp and landscape.
 
+## Motion rules
+
+- Motion shows what changed. Nothing moves on its own or only for decoration.
+- UI feedback takes at most about 300 ms. Only a rare moment, like a win, may bounce.
+- What people do often moves less than what they do rarely.
+- An animation never plays again after a rotation: check it in both directions.
+- Main buttons are at least 56 dp high.
+
 ## Never
 
 - XML layouts, Fragments, Material 2, dynamic colour, a ViewModel or navigation.

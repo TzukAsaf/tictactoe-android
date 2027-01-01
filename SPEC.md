@@ -19,11 +19,13 @@ One screen, built with Jetpack Compose and Material 3.
 - Material 3 theme in light and dark. Colours come only from the theme.
 - All text is in English and Hebrew string resources.
 - In landscape the whole board, the status and the button are visible.
+- A mark is drawn like a pen stroke. After a win the winning marks stand out and the others fade.
+  Animations are short and do not play again when the phone rotates.
 - Every cell is at least 48 dp and is described to screen readers.
 
 ## Out of scope
 
-Playing against the computer, online play, scores, undo, animations, saved games.
+Playing against the computer, online play, scores, undo, saved games.
 
 ## Acceptance checks
 
