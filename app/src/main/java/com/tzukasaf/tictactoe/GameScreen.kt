@@ -1,6 +1,7 @@
 package com.tzukasaf.tictactoe
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -60,11 +61,12 @@ fun GameContent(board: String, onCellClick: (Int) -> Unit, onPlayAgain: () -> Un
             } else {
                 Column(
                     modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(spacing.xxl, Alignment.CenterVertically),
+                    verticalArrangement = Arrangement.spacedBy(spacing.l),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    GamePanel(board, onPlayAgain)
-                    Board(board, onCellClick, Modifier.weight(1f, fill = false).aspectRatio(1f))
+                    // The panel has a third of the height, full or not, so the board stays still when the button appears.
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { GamePanel(board, onPlayAgain) }
+                    Board(board, onCellClick, Modifier.weight(2f, fill = false).aspectRatio(1f))
                 }
             }
         }
