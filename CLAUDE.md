@@ -29,6 +29,7 @@ A two-player Tic Tac Toe game on one phone. `SPEC.md` says what it does. Read it
 ## Design rules
 
 - The board is the one bold thing on the screen. Everything around it stays quiet.
+- The board does not move during a game, also when the Play again button appears.
 - X is always `primary`, O is always `tertiary`. No other accent colours.
 - Colours and text styles come from `MaterialTheme`, gaps from `MaterialTheme.spacing`. `Color(0x...)` appears
   only in `ui/theme/Color.kt`.
