@@ -2,7 +2,7 @@
 
 What the agent (Claude Code) got wrong in this project, how it was noticed and how it was fixed.
 Findings 1-3 come from a code review by a second agent and from rereading the code, before the first commit
-of the screens. Finding 4 comes from running the app.
+of the screens. Findings 4-5 come from running the app.
 
 ## 1. Empty cells still reacted after a win
 
@@ -39,3 +39,15 @@ of the screens. Finding 4 comes from running the app.
 - **Found by:** comparing screenshots from before and after the last move.
 - **Fix:** the panel above the board always has a third of the height. The first cell is at y = 892 before and after.
 - **Rule:** `CLAUDE.md`, Design rules: the board does not move during a game.
+
+## 5. Marks were drawn again after a rotation, and Play again flashed grey
+
+- **Generated:** each mark kept an "already drawn" flag in `rememberSaveable`, and a winning cell animated its colour
+  to `Color.Transparent`.
+- **Why wrong:** portrait and landscape are different branches of the layout, so a flag saved in one was not found in
+  the other, and a mark played in landscape was drawn again in portrait. `Color.Transparent` is transparent black,
+  so the colour passed through grey on its way.
+- **Found by:** going over a screen recording frame by frame.
+- **Fix:** no flag. `animateFloatAsState` in `Cell` starts at its target, so only a real change moves. The fill
+  animates its opacity and keeps its own colour.
+- **Rule:** `CLAUDE.md`, Motion rules: an animation never plays again after a rotation, in both directions.

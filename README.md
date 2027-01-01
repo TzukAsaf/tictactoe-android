@@ -26,6 +26,7 @@ Assignment 1 in Mobile Application Development (681180), Colman College.
 - `SPEC.md`: what the app does, and how to check it.
 - `CLAUDE.md`: the rules the agent worked by.
 - `REVIEW_LOG.md`: what the agent got wrong.
+- `AI_DECLARATION.md`: what was done with AI.
 - `docs/plans/`: the implementation plan.
 
 ## Use of AI
