@@ -22,7 +22,9 @@ Kotlin files are in the package `com.tzukasaf.tictactoe`.
 | File | Responsibility |
 |---|---|
 | `Game.kt` | The rules. No Compose imports |
-| `GameScreen.kt` | The screen, its state and its components |
+| `GameScreen.kt` | The screen, its state, the status and the Play again button |
+| `Board.kt` | The grid, the cells and the marks |
+| `ui/preview/` | The configurations every screen is checked in |
 | `MainActivity.kt` | Opens the screen inside the theme |
 | `ui/theme/` | Light and dark colours, typography |
 | `GameTest.kt` (unit tests) | Tests for the rules |
@@ -39,7 +41,8 @@ The board is a `String` of 9 characters: `X`, `O`, or a space for an empty cell.
 A `String` cannot be changed in place, and it can be saved when the phone rotates.
 
 - `currentPlayer(board: String): Char` returns X when both players have the same number of marks.
-- `winner(board: String): Char?` checks the 8 winning lines.
+- `winner(board: String): Char?` is the mark on the winning line.
+- `winningLine(board: String): List<Int>?` returns the three winning cells, so the board can show them.
 - `isDraw(board: String): Boolean` is true for a full board with no winner.
 - `play(board: String, index: Int): String` returns the new board, or the same one for an illegal move.
 
