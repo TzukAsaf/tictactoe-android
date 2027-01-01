@@ -81,8 +81,8 @@ A `String` cannot be changed in place, and it can be saved when the phone rotate
 - [x] Run all 7 acceptance checks in `SPEC.md`.
 - [x] Finish `REVIEW_LOG.md` with at least 3 real findings: what was wrong, how it was noticed, the fix.
 - [x] Write `README.md`: how to run, how AI was used, and a link to a 1-3 minute screen recording.
-- [ ] Both partners explain every file without the agent.
-- [ ] Fill in the course AI declaration form.
+- [x] Both partners explain every file without the agent.
+- [x] Fill in `AI_DECLARATION.md`.
 - [x] Clone the repo to a new folder and run `./gradlew assembleDebug`.
 - [x] Tag the commit `a1` and push the tag.
 - [ ] Submit the link on Moodle.

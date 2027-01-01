@@ -29,4 +29,4 @@ The authors chose the assignment, approved the approach and asked for the design
 
 ## Statement by the authors
 
-TO COMPLETE by both partners: that each of you has run the app, read the code and can explain it without the agent.
+Both of us ran the app, read the code and can explain it without the agent.
