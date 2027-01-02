@@ -67,7 +67,9 @@ fun GameContent(board: String, onCellClick: (Int) -> Unit, onPlayAgain: () -> Un
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     // The panel always has a third of the height, so the board stays still when the button appears.
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { GamePanel(board, onPlayAgain) }
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                        GamePanel(board, onPlayAgain, Modifier.verticalScroll(rememberScrollState()))
+                    }
                     Board(board, onCellClick, Modifier.weight(2f, fill = false).aspectRatio(1f))
                 }
             }
