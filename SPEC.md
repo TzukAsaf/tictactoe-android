@@ -5,7 +5,7 @@ One screen, built with Jetpack Compose and Material 3.
 
 ## Requirements
 
-1. The app shall show a 3×3 board and a status line above it.
+1. The app shall show a 3×3 board and a status line above it, or beside it in landscape.
 2. When a new game starts, the board shall be empty and the status shall show that it is X's turn.
 3. When a player taps an empty cell during a game, the app shall put that player's mark in it and pass the turn to the other player.
 4. If a player taps a taken cell, or any cell after the game has ended, then nothing shall change.

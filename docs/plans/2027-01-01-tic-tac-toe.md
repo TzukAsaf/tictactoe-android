@@ -53,7 +53,7 @@ A `String` cannot be changed in place, and it can be saved when the phone rotate
   - a full board with no line is a draw
   - a taken cell changes nothing
   - a move after a win changes nothing
-- [x] Write the four functions until `./gradlew testDebugUnitTest` passes.
+- [x] Write the five functions until `./gradlew testDebugUnitTest` passes.
 - [x] Break one winning line on purpose and check that a test fails. Restore it.
 
 ## Task 3: the screen (SPEC 1-7)
