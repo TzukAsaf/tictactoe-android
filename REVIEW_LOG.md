@@ -3,7 +3,7 @@
 What the agent (Claude Code) got wrong in this project, how it was noticed and how it was fixed.
 Findings 1-3 come from a code review by a second agent and from rereading the code, before the first commit
 of the screens. Findings 4-5 come from running the app.
-Findings 6-7 come from a code review after the submission.
+Findings 6-7 come from a code review after the first version.
 
 ## 1. Empty cells still reacted after a win
 
@@ -57,7 +57,8 @@ Findings 6-7 come from a code review after the submission.
 
 - **Generated:** the panel above the board got a third of the height, but only the landscape panel could scroll.
 - **Why wrong:** on a small phone or at 200% font the status and the button can need more than that third. The
-  button was then cut off, and without it a new game cannot start. This was found by reading; it was not reproduced.
+  button was then cut off, and without it a new game cannot start. It was found by reading, and later
+  reproduced on an emulator at 320 × 450 dp and 200% font: the bottom of the button was cut off.
 - **Found by:** the code review.
 - **Fix:** the portrait panel has `verticalScroll`, like the landscape one. The board still does not move.
 - **Rule:** `CLAUDE.md`, Design rules: check every change at 200% font and 320 dp.

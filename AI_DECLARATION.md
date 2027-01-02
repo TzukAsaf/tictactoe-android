@@ -17,7 +17,7 @@ Claude Code (Anthropic). A second agent in Claude Code did the code review.
 | The launcher icon | Claude Code |
 | The unit tests | Claude Code, before the code they test |
 | `REVIEW_LOG.md`, `README.md`, this file | Claude Code |
-| The four fixes after the submission (panel scrolling, faded marks, two document corrections) | Claude Code |
+| The four fixes after the first version (panel scrolling, faded marks, two document corrections) | Claude Code |
 | The screen recording | Recorded by a script that Claude Code ran on an emulator |
 
 The authors chose the assignment, approved the approach and asked for the design changes.
