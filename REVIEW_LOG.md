@@ -3,7 +3,7 @@
 What the agent (Claude Code) got wrong in this project, how it was noticed and how it was fixed.
 Findings 1-3 come from a code review by a second agent and from rereading the code, before the first commit
 of the screens. Findings 4-5 come from running the app.
-Finding 6 comes from a code review after the submission.
+Findings 6-7 come from a code review after the submission.
 
 ## 1. Empty cells still reacted after a win
 
@@ -61,3 +61,12 @@ Finding 6 comes from a code review after the submission.
 - **Found by:** the code review.
 - **Fix:** the portrait panel has `verticalScroll`, like the landscape one. The board still does not move.
 - **Rule:** `CLAUDE.md`, Design rules: check every change at 200% font and 320 dp.
+
+## 7. The other marks were too faint after a win
+
+- **Generated:** after a win the marks outside the winning line faded to an opacity of 0.4.
+- **Why wrong:** their contrast with the background was at most 1.96:1 in light and 2.67:1 in dark, so the final
+  board was hard to read. The accessibility target is 3:1.
+- **Found by:** the code review.
+- **Fix:** an opacity of 0.7: at least 3.18:1 in light and 5.53:1 in dark. The winning line still stands out.
+- **Rule:** `CLAUDE.md`, Design rules: check every change in light and dark.

@@ -93,7 +93,7 @@ private fun Cell(
     // After a win the three winning marks jump forward and the others step back.
     val winScale by animateFloatAsState(if (isWinning) 1.15f else 1f, spring(Spring.DampingRatioMediumBouncy))
     val winFill by animateFloatAsState(if (isWinning) 1f else 0f)
-    val visibility by animateFloatAsState(if (isFaded) 0.4f else 1f)
+    val visibility by animateFloatAsState(if (isFaded) 0.7f else 1f)
     val colors = MaterialTheme.colorScheme
     val container = if (mark == 'X') colors.primaryContainer else colors.tertiaryContainer
     val fill = if (mark == ' ') Color.Transparent else container.copy(alpha = winFill)
